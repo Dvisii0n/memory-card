@@ -1,7 +1,7 @@
 import { useState } from "react";
 import DifficultySelector from "./components/DifficultySelector";
 import Deck from "./components/Deck";
-import { getCardLinks } from "./utils/utils.js";
+import { Cursor } from "./components/Cursor";
 
 function App() {
 	const difficulties = [
@@ -30,11 +30,6 @@ function App() {
 		}
 	}
 
-	const cardLinks = getCardLinks(
-		selectedDifficulty.cardCount,
-		clickedCardsIds
-	);
-
 	if (gameOver) {
 		return <h1>GAME OVER</h1>;
 	} else if (score === selectedDifficulty.maxRounds) {
@@ -43,12 +38,13 @@ function App() {
 
 	return (
 		<>
-			<h2>
-				Score: {score}/{selectedDifficulty.maxRounds}
-			</h2>
+			<Cursor />
+
 			{gameStart ? (
 				<Deck
-					cardLinksArr={cardLinks}
+					score={score}
+					difficulty={selectedDifficulty}
+					clickedCardsIds={clickedCardsIds}
 					onCardClick={checkClickedCards}
 				/>
 			) : (
