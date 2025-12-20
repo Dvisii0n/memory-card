@@ -1,9 +1,102 @@
-body {
-	background-color: black;
-	color: red;
+@import url("https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap");
+
+:root {
+	--cyberpunk-red: #d9342d;
+	--cyberpunk-blue: #4aecf3;
+	--play-font: "Play", sans-serif;
+	--cyberpunk-black: #030407;
+	--cyberpunk-border: #74141e;
 }
 
+#root {
+	display: flex;
+	flex-direction: column;
+}
+
+body {
+	background-color: #000406;
+	background-image: url(/background.png);
+	background-position: center;
+	background-size: cover;
+	background-repeat: no-repeat;
+	color: var(--cyberpunk-blue);
+	cursor: none;
+	margin: 0;
+	font-family: var(--play-font);
+	height: 100vh;
+	backdrop-filter: blur(12px);
+}
+
+button {
+	cursor: none;
+	width: 100px;
+	height: 45px;
+	text-transform: uppercase;
+	background-color: var(--cyberpunk-black);
+	color: var(--play-font);
+	border: 1px solid var(--cyberpunk-border);
+	border-left: 5px double var(--cyberpunk-border);
+	border-bottom-right-radius: 10px;
+	transition: all 0.2s ease-out;
+}
+
+button:hover {
+	background-color: #db2e284f;
+}
+
+.difficulty-btn-container {
+	display: flex;
+	gap: 12px;
+}
+
+nav {
+	display: flex;
+	gap: 22px;
+	padding: 10px 0px 0px 55px;
+	height: 40px;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.street-cred {
+	color: #1dd379;
+}
+
+.level-num,
+.cred-num {
+	font-size: 24px;
+}
+
+.difficulty-selector {
+	align-self: center;
+	margin-top: 200px;
+	padding: 25px;
+	background-color: var(--cyberpunk-black);
+	border: 1px solid var(--cyberpunk-border);
+	border-left: 8px double var(--cyberpunk-border);
+	border-bottom-right-radius: 20px;
+}
+.decor-top {
+	border-bottom: 1px solid var(--cyberpunk-red);
+	margin: 0px 40px 0 40px;
+	height: 2px;
+	box-shadow: var(--cyberpunk-red) 0px 0px 29px 1px;
+}
 .deck {
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
+	gap: 20px;
+}
+
+.deck-container {
+	align-self: center;
+}
+
+.cursor {
+	position: fixed;
+	background-image: url(/cursor.png);
+	background-position: center;
+	background-size: cover;
+	height: 40px;
+	width: 40px;
 }
