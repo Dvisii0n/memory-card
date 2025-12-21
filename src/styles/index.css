@@ -6,6 +6,7 @@
 	--play-font: "Play", sans-serif;
 	--cyberpunk-black: #030407;
 	--cyberpunk-border: #74141e;
+	--ease-out-circ: cubic-bezier(0, 0.55, 0.45, 1);
 }
 
 #root {
@@ -54,8 +55,14 @@ nav {
 	gap: 22px;
 	padding: 10px 0px 0px 55px;
 	height: 40px;
-	text-align: center;
 	text-transform: uppercase;
+}
+
+.title {
+	margin-left: auto;
+	padding: 12px 50px;
+	font-size: 18px;
+	color: var(--cyberpunk-red);
 }
 
 .street-cred {
@@ -67,7 +74,24 @@ nav {
 	font-size: 24px;
 }
 
-.difficulty-selector {
+@keyframes pop-up {
+	0% {
+		transform: scale(0);
+	}
+
+	50% {
+		transform: scaleY(1);
+		transform: scaleX(0.02);
+	}
+
+	100% {
+		transform: scaleX(1);
+		color: var(--cyberpunk-blue);
+	}
+}
+
+.difficulty-selector,
+.game-over {
 	align-self: center;
 	margin-top: 200px;
 	padding: 25px;
@@ -75,6 +99,8 @@ nav {
 	border: 1px solid var(--cyberpunk-border);
 	border-left: 8px double var(--cyberpunk-border);
 	border-bottom-right-radius: 20px;
+	transform-origin: left;
+	animation: pop-up 0.25s ease-in forwards;
 }
 .decor-top {
 	border-bottom: 1px solid var(--cyberpunk-red);
@@ -85,7 +111,8 @@ nav {
 .deck {
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
-	gap: 20px;
+	gap: 35px;
+	margin: 15px;
 }
 
 .deck-container {
@@ -99,4 +126,14 @@ nav {
 	background-size: cover;
 	height: 40px;
 	width: 40px;
+	z-index: 1;
+}
+
+.music-btn {
+	margin-top: 20px;
+	margin-left: 30px;
+}
+
+.restart-btn {
+	align-self: center;
 }

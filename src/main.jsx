@@ -6,12 +6,13 @@ import App from "./App.jsx";
 createRoot(document.getElementById("root")).render(
 	<StrictMode>
 		<nav>
-			<span className="level">
+			<div className="level">
 				<span className="level-num">30 </span>Level
-			</span>
-			<span className="street-cred">
+			</div>
+			<div className="street-cred">
 				<span className="cred-num">30 </span>Street Cred
-			</span>
+			</div>
+			<div className="title">memory_cards_v0.0.1</div>
 		</nav>
 		<div className="decor-top"></div>
 		<App />
